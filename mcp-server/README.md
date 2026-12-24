@@ -1,22 +1,37 @@
 # Crème & Bloom — MCP Server & Live Sync API
 
-Zero-dependency Python 3.11+ **Model Context Protocol (MCP)** server for the **Crème & Bloom** cake shop management website.
+Zero-dependency Python 3.11+ **Model Context Protocol (MCP)** server for the **Crème & Bloom** cake shop management website. Supports **both Stdio** (Antigravity / Claude Desktop / Cursor) and **Streamable HTTP `/mcp`** (Claude.ai web / remote clients).
 
 ## Files
 - `cake_shop_mcp_server.py` — Stdio JSON-RPC 2.0 MCP server (20 tools)
-- `server.py` — Threaded HTTP server serving the web app + live `/api/state` and `/api/health` sync endpoints
+- `server.py` — Threaded HTTP server serving the website + `/api/state`, `/api/health`, and Streamable HTTP `/mcp`
 - `store.py` — Shared atomic JSON database helpers & seed data
 - `cake_shop_db.json` — Shared live database (auto-created on first run)
+- `claude_desktop_config.json` — Ready-to-copy config snippet for Claude Desktop
 
-## Antigravity Plugin Location
-Configured automatically at:
-`C:\Users\ABHI\.gemini\config\plugins\creme-bloom\`
-
-## Start the Live-Synced Website
+## Start the Live-Synced Server
 ```powershell
 python "c:\Users\ABHI\Downloads\cake-shop-management\mcp-server\server.py" --port 8765
 ```
-Open `http://localhost:8765` — the topbar will show a glowing green **MCP Live** indicator and automatically update whenever an MCP tool edits cakes, orders, ingredients, customers, or settings!
+- Website: `http://localhost:8765` (shows green **`MCP Live`** badge)
+- Remote Streamable HTTP MCP Endpoint: `http://localhost:8765/mcp`
+
+## Connect to Claude
+
+### Option A: Claude.ai (Live Website)
+1. Expose your running local server over HTTPS (for example, using Cloudflare Tunnel):
+   ```powershell
+   cloudflared tunnel --url http://127.0.0.1:8765
+   ```
+   Copy the generated `https://<random>.trycloudflare.com` URL and append `/mcp`.
+2. In **Claude.ai** → **Settings** → **Connectors** → **Add custom connector**:
+   - Name: `Crème & Bloom Bakery`
+   - Remote MCP server URL: `https://<random>.trycloudflare.com/mcp`
+3. Keep `http://localhost:8765` open — every tool call from Claude updates your live website automatically in ~2 seconds!
+
+### Option B: Claude Desktop (Windows)
+Copy `claude_desktop_config.json` into:
+`%APPDATA%\Claude\claude_desktop_config.json` (or merge the `"creme-bloom-bakery"` entry inside `"mcpServers"`), then restart Claude Desktop.
 
 ## Available MCP Tools (20)
 1. `shop_summary` — KPI overview, revenue, orders by stage, oven load, low alerts, VIPs

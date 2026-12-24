@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "creme-bloom-bakery": {
+      "command": "python",
+      "args": [
+        "C:/Users/ABHI/Downloads/cake-shop-management/mcp-server/cake_shop_mcp_server.py",
+        "--data-file",
+        "C:/Users/ABHI/Downloads/cake-shop-management/mcp-server/cake_shop_db.json"
+      ]
+    }
+  }
+}
