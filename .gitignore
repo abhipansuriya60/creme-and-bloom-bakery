@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.cake_tmp_*.json
+
+# Vercel & Editor
+.vercel/
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
